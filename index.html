@@ -1105,30 +1105,31 @@
         <div class="holo-code-line"><span class="holo-line-num">27</span>}</div>
       </div>
 
-      <!-- Panel 2: TypeScript Types (top-right) -->
+      <!-- Panel 2: Node.js API (top-right) -->
       <div class="holo-panel" data-speed="0.025" style="top: 12%; right: -6%; width: 460px; transform: rotateY(-18deg) rotateX(2deg) translateX(-30px);">
         <div class="scan-line" style="animation-delay: -1.5s;"></div>
-        <div class="panel-title">types.ts &mdash; typescript</div>
-        <div class="holo-code-line"><span class="holo-line-num">1</span><span class="holo-keyword">type</span> <span class="holo-type">Status</span> = <span class="holo-string">'idle'</span> | <span class="holo-string">'loading'</span> | <span class="holo-string">'success'</span> | <span class="holo-string">'error'</span></div>
-        <div class="holo-code-line"><span class="holo-line-num">2</span></div>
-        <div class="holo-code-line"><span class="holo-line-num">3</span><span class="holo-keyword">interface</span> <span class="holo-type">ApiResponse</span>&lt;<span class="holo-type">T</span>&gt; {</div>
-        <div class="holo-code-line"><span class="holo-line-num">4</span>&nbsp;&nbsp;data: <span class="holo-type">T</span>[]</div>
-        <div class="holo-code-line"><span class="holo-line-num">5</span>&nbsp;&nbsp;meta: { total: <span class="holo-type">number</span>; page: <span class="holo-type">number</span> }</div>
-        <div class="holo-code-line"><span class="holo-line-num">6</span>&nbsp;&nbsp;status: <span class="holo-type">Status</span></div>
-        <div class="holo-code-line"><span class="holo-line-num">7</span>}</div>
-        <div class="holo-code-line"><span class="holo-line-num">8</span></div>
-        <div class="holo-code-line"><span class="holo-line-num">9</span><span class="holo-keyword">interface</span> <span class="holo-type">User</span> {</div>
-        <div class="holo-code-line"><span class="holo-line-num">10</span>&nbsp;&nbsp;id: <span class="holo-type">string</span></div>
-        <div class="holo-code-line"><span class="holo-line-num">11</span>&nbsp;&nbsp;email: <span class="holo-type">string</span></div>
-        <div class="holo-code-line"><span class="holo-line-num">12</span>&nbsp;&nbsp;role: <span class="holo-string">'admin'</span> | <span class="holo-string">'user'</span> | <span class="holo-string">'viewer'</span></div>
-        <div class="holo-code-line"><span class="holo-line-num">13</span>&nbsp;&nbsp;preferences: <span class="holo-type">Record</span>&lt;<span class="holo-type">string</span>, <span class="holo-type">unknown</span>&gt;</div>
-        <div class="holo-code-line"><span class="holo-line-num">14</span>}</div>
-        <div class="holo-code-line"><span class="holo-line-num">15</span></div>
-        <div class="holo-code-line"><span class="holo-line-num">16</span><span class="holo-keyword">type</span> <span class="holo-type">DeepPartial</span>&lt;<span class="holo-type">T</span>&gt; = {</div>
-        <div class="holo-code-line"><span class="holo-line-num">17</span>&nbsp;&nbsp;[<span class="holo-type">K</span> <span class="holo-keyword">in keyof</span> <span class="holo-type">T</span>]?: <span class="holo-type">T</span>[<span class="holo-type">K</span>] <span class="holo-keyword">extends</span> <span class="holo-type">object</span></div>
-        <div class="holo-code-line"><span class="holo-line-num">18</span>&nbsp;&nbsp;&nbsp;&nbsp;? <span class="holo-type">DeepPartial</span>&lt;<span class="holo-type">T</span>[<span class="holo-type">K</span>]&gt;</div>
-        <div class="holo-code-line"><span class="holo-line-num">19</span>&nbsp;&nbsp;&nbsp;&nbsp;: <span class="holo-type">T</span>[<span class="holo-type">K</span>]</div>
-        <div class="holo-code-line"><span class="holo-line-num">20</span>}</div>
+        <div class="panel-title">server.ts &mdash; node.js</div>
+        <div class="holo-code-line"><span class="holo-line-num">1</span><span class="holo-keyword">import</span> { <span class="holo-func">createServer</span> } <span class="holo-keyword">from</span> <span class="holo-string">'node:http'</span></div>
+        <div class="holo-code-line"><span class="holo-line-num">2</span><span class="holo-keyword">import</span> { <span class="holo-func">findTasks</span> } <span class="holo-keyword">from</span> <span class="holo-string">'./db'</span></div>
+        <div class="holo-code-line"><span class="holo-line-num">3</span><span class="holo-keyword">import</span> { <span class="holo-func">verifyToken</span> } <span class="holo-keyword">from</span> <span class="holo-string">'./auth'</span></div>
+        <div class="holo-code-line"><span class="holo-line-num">4</span></div>
+        <div class="holo-code-line"><span class="holo-line-num">5</span><span class="holo-keyword">const</span> server = <span class="holo-func">createServer</span>(<span class="holo-keyword">async</span> (req, res) => {</div>
+        <div class="holo-code-line"><span class="holo-line-num">6</span>&nbsp;&nbsp;<span class="holo-keyword">const</span> user = <span class="holo-keyword">await</span> <span class="holo-func">verifyToken</span>(req.headers.authorization)</div>
+        <div class="holo-code-line"><span class="holo-line-num">7</span></div>
+        <div class="holo-code-line"><span class="holo-line-num">8</span>&nbsp;&nbsp;<span class="holo-keyword">if</span> (!user) {</div>
+        <div class="holo-code-line"><span class="holo-line-num">9</span>&nbsp;&nbsp;&nbsp;&nbsp;res.<span class="holo-func">writeHead</span>(401)</div>
+        <div class="holo-code-line"><span class="holo-line-num">10</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="holo-keyword">return</span> res.<span class="holo-func">end</span>()</div>
+        <div class="holo-code-line"><span class="holo-line-num">11</span>&nbsp;&nbsp;}</div>
+        <div class="holo-code-line"><span class="holo-line-num">12</span></div>
+        <div class="holo-code-line"><span class="holo-line-num">13</span>&nbsp;&nbsp;<span class="holo-keyword">const</span> tasks = <span class="holo-keyword">await</span> <span class="holo-func">findTasks</span>({ userId: user.id })</div>
+        <div class="holo-code-line"><span class="holo-line-num">14</span></div>
+        <div class="holo-code-line"><span class="holo-line-num">15</span>&nbsp;&nbsp;res.<span class="holo-func">writeHead</span>(200, {</div>
+        <div class="holo-code-line"><span class="holo-line-num">16</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="holo-string">'content-type'</span>: <span class="holo-string">'application/json'</span>,</div>
+        <div class="holo-code-line"><span class="holo-line-num">17</span>&nbsp;&nbsp;})</div>
+        <div class="holo-code-line"><span class="holo-line-num">18</span>&nbsp;&nbsp;res.<span class="holo-func">end</span>(<span class="holo-type">JSON</span>.<span class="holo-func">stringify</span>({ data: tasks }))</div>
+        <div class="holo-code-line"><span class="holo-line-num">19</span>})</div>
+        <div class="holo-code-line"><span class="holo-line-num">20</span></div>
+        <div class="holo-code-line"><span class="holo-line-num">21</span>server.<span class="holo-func">listen</span>(process.env.<span class="holo-type">PORT</span>)</div>
       </div>
 
       <!-- Panel 3: Playwright + Cypress Tests (bottom-right) -->
@@ -1261,8 +1262,13 @@
       <div class="container fade-in">
         <p class="section-label">// about</p>
         <p class="about-text">
-          I like building web and mobile apps that actually help people and make
-          a real difference in the world.
+          Senior fullstack engineer with 8+ years building web and mobile apps
+          end to end, from React and React Native on the front to Node.js and
+          Ruby on Rails on the back.
+        </p>
+        <p class="about-text">
+          I like building products that actually help people and make a real
+          difference in the world.
         </p>
         <p class="about-text">
           If it solves a real problem, improves someone's day, or moves
@@ -1281,30 +1287,41 @@
         <p class="section-label">// stack</p>
         <div class="stack-groups">
           <div>
-            <p class="stack-group-label">Languages</p>
+            <p class="stack-group-label">Frontend &amp; Mobile</p>
             <div class="stack-grid">
+              <div class="stack-item"><span class="stack-dot"></span>React</div>
+              <div class="stack-item">
+                <span class="stack-dot"></span>React Native
+              </div>
+              <div class="stack-item">
+                <span class="stack-dot"></span>Next.js
+              </div>
               <div class="stack-item">
                 <span class="stack-dot"></span>TypeScript
               </div>
+              <div class="stack-item"><span class="stack-dot"></span>Redux</div>
               <div class="stack-item">
-                <span class="stack-dot"></span>JavaScript
+                <span class="stack-dot"></span>Tailwind
               </div>
-              <div class="stack-item"><span class="stack-dot"></span>Ruby</div>
-              <div class="stack-item"><span class="stack-dot"></span>CSS</div>
             </div>
           </div>
 
           <div>
-            <p class="stack-group-label">Frameworks &amp; Libraries</p>
+            <p class="stack-group-label">Backend &amp; CMS</p>
             <div class="stack-grid">
-              <div class="stack-item"><span class="stack-dot"></span>React</div>
-              <div class="stack-item"><span class="stack-dot"></span>Node</div>
               <div class="stack-item">
-                <span class="stack-dot"></span>Angular
+                <span class="stack-dot"></span>Node.js
               </div>
               <div class="stack-item">
                 <span class="stack-dot"></span>Ruby on Rails
               </div>
+              <div class="stack-item">
+                <span class="stack-dot"></span>Shopify
+              </div>
+              <div class="stack-item">
+                <span class="stack-dot"></span>WordPress
+              </div>
+              <div class="stack-item"><span class="stack-dot"></span>Sanity</div>
             </div>
           </div>
 
@@ -1312,13 +1329,12 @@
             <p class="stack-group-label">Testing</p>
             <div class="stack-grid">
               <div class="stack-item">
-                <span class="stack-dot"></span>Cypress
-              </div>
-              <div class="stack-item">
                 <span class="stack-dot"></span>Playwright
               </div>
+              <div class="stack-item">
+                <span class="stack-dot"></span>Cypress
+              </div>
               <div class="stack-item"><span class="stack-dot"></span>RTL</div>
-              <div class="stack-item"><span class="stack-dot"></span>Jest</div>
             </div>
           </div>
 
@@ -1332,7 +1348,9 @@
               <div class="stack-item">
                 <span class="stack-dot"></span>Storybook
               </div>
+              <div class="stack-item"><span class="stack-dot"></span>Docker</div>
               <div class="stack-item"><span class="stack-dot"></span>Git</div>
+              <div class="stack-item"><span class="stack-dot"></span>Figma</div>
             </div>
           </div>
         </div>
@@ -1423,9 +1441,9 @@
           let's talk.
         </p>
         <div class="contact-links">
-          <a href="mailto:drewberrysteph@gmail.com" class="contact-link">
+          <a href="mailto:dru.cordano@gmail.com" class="contact-link">
             <span class="contact-link-label">email</span>
-            drewberrysteph@gmail.com
+            dru.cordano@gmail.com
           </a>
           <a
             href="https://github.com/Drewberrysteph"
